@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frogboi3498 – Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c1124;
+    --bg2: #141b36;
+    --ink: #eaf0ff;
+    --muted: #94a0c4;
+    --line: #25305a;
+    --cyan: #5ee0ff;
+    --violet: #8f74ff;
+    --amber: #ffb454;
+    --open: #4df0b0;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(143,116,255,.28), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(94,224,255,.14), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 6px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* hero */
+  header { padding: 80px 0 64px; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.03em;
+       background: linear-gradient(100deg, var(--ink) 30%, var(--cyan) 60%, var(--violet));
+       background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+       animation: sheen 6s ease-in-out infinite alternate; }
+  @keyframes sheen { to { background-position: 100% 0; } }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 36ch; margin: 0 0 28px; }
+  .gh { display: inline-block; font-weight: 600; padding: 12px 22px; border-radius: 999px; text-decoration: none; color: #07101f;
+        background: linear-gradient(100deg, var(--cyan), var(--violet)); transition: transform .2s, box-shadow .2s; }
+  .gh:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(94,224,255,.35); }
+
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; border-radius: 16px;
+           background: rgba(255,255,255,.04); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45);
+           transform: perspective(900px) rotateY(-8deg) rotateX(4deg); animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: perspective(900px) rotateY(-5deg) rotateX(2deg) translateY(-8px); } }
+  .term { background: #080c1a; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 120px;
+          font: 12px/1.6 var(--mono); color: #b9c6ee; overflow: hidden; }
+  .term b { display: block; font-weight: 400; color: var(--muted); margin-bottom: 4px; }
+  .term .ok { color: var(--open); }
+  .term .cur::after { content: "▍"; color: var(--cyan); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* live port strip */
+  .strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.03); padding: 14px 0; overflow: hidden; }
+  .strip .wrap { display: flex; gap: 6px; flex-wrap: wrap; }
+  .port { width: 26px; height: 26px; border-radius: 6px; background: var(--line); transition: background .4s, box-shadow .4s, transform .4s; }
+  .port.on { background: var(--open); box-shadow: 0 0 14px rgba(77,240,176,.6); transform: scale(1.08); }
+
+  /* projects */
+  main { padding: 24px 0 80px; }
+  h2 { font-size: 1.1rem; font-weight: 600; color: var(--muted); margin: 40px 0 8px; }
+  .grid { display: grid; gap: 24px; }
+  .card { --accent: var(--cyan); position: relative; display: grid; grid-template-columns: 1fr 260px; gap: 28px; align-items: center;
+          padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--bg2), rgba(20,27,54,.4));
+          overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
+  .card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none;
+                  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%); }
+  .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  .card:hover::before { opacity: 1; }
+  .card.violet { --accent: var(--violet); } .card.amber { --accent: var(--amber); }
+  .card h3 { margin: 0 0 8px; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card p { margin: 0 0 16px; color: var(--muted); max-width: 46ch; }
+  .tags { display: flex; gap: 14px; flex-wrap: wrap; font-size: .92rem; }
+  .tags span { display: inline-flex; align-items: center; gap: 8px; }
+  .tags .lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .js { --c: #f0d000; } .swift { --c: #ff6a4d; }
+  .visual { height: 170px; border-radius: 12px; background: #080c1a; border: 1px solid var(--line); position: relative; overflow: hidden; }
+
+  /* Dual-SSH visual */
+  .v-ssh { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+  .v-ssh div { border: 1px solid var(--line); border-radius: 5px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .v-ssh i { height: 4px; border-radius: 2px; background: #2d3a68; animation: line 3s ease-in-out infinite; }
+  .v-ssh i:nth-child(2) { background: var(--cyan); animation-delay: .5s; } .v-ssh i:nth-child(3) { animation-delay: 1s; }
+  .v-ssh div:nth-child(even) i { animation-delay: 1.2s; }
+  @keyframes line { 0%,100% { width: 25%; } 50% { width: 90%; } }
+
+  /* Network visual */
+  .v-net svg { width: 100%; height: 100%; }
+  .v-net line { stroke: #34437c; stroke-width: 1.5; }
+  .v-net .flow { stroke: var(--violet); stroke-width: 2; stroke-dasharray: 4 14; animation: dash 1.6s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -36; } }
+  .v-net circle { fill: #141b36; stroke: var(--violet); stroke-width: 2; }
+  .v-net .hub { fill: var(--violet); animation: pulse 2.4s ease-in-out infinite; transform-origin: 130px 85px; }
+  @keyframes pulse { 50% { transform: scale(1.25); } }
+
+  /* Scanner visual */
+  .v-scan { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; padding: 12px; align-content: center; }
+  .v-scan span { aspect-ratio: 1; border-radius: 3px; background: var(--line); transition: background .3s, box-shadow .3s; }
+  .v-scan span.hit { background: var(--amber); box-shadow: 0 0 10px rgba(255,180,84,.7); }
+  .v-scan span.sweep { background: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .95rem; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .panes { transform: none; animation: none; }
+    .card { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>Frogboi3498’s projects</h1>
+      <p class="lede">Desktop and network tools for macOS and Windows, written in Swift and JavaScript.</p>
+      <a class="gh" href="https://github.com/Frogboi3498">View GitHub profile</a>
+    </div>
+    <div class="panes" aria-hidden="true">
+      <div class="term" data-lines="ssh web-01|uptime: 41 days|ssh deploy@web-01"><b>web-01</b><span class="out"></span></div>
+      <div class="term" data-lines="ssh db-01|systemctl status pg|active (running)"><b>db-01</b><span class="out"></span></div>
+      <div class="term" data-lines="ssh cache-01|redis-cli ping|PONG"><b>cache-01</b><span class="out"></span></div>
+      <div class="term" data-lines="ssh edge-01|tail -f access.log|200 GET /index"><b>edge-01</b><span class="out"></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="wrap" id="ports"></div></div>
+
+<main class="wrap">
+  <h2>Projects</h2>
+  <div class="grid">
+
+    <!-- Edit the text in each <p> to describe your project in your own words. -->
+    <article class="card reveal">
+      <div>
+        <h3><a href="https://github.com/Frogboi3498/Dual-SSH">Dual-SSH</a></h3>
+        <p>SSH terminals for up to 4 servers side by side in one window. An Electron and xterm.js app for macOS and Windows.</p>
+        <div class="tags"><span class="lang js">JavaScript</span></div>
+      </div>
+      <div class="visual v-ssh" aria-hidden="true">
+        <div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div>
+        <div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div>
+      </div>
+    </article>
+
+    <article class="card violet reveal">
+      <div>
+        <h3><a href="https://github.com/Frogboi3498/Mc-Network-Manager">Mc-Network-Manager</a></h3>
+        <p>A network manager app written in Swift.</p>
+        <div class="tags"><span class="lang swift">Swift</span><span>MIT License</span></div>
+      </div>
+      <div class="visual v-net" aria-hidden="true">
+        <svg viewBox="0 0 260 170">
+          <line x1="130" y1="85" x2="40" y2="35"/><line x1="130" y1="85" x2="220" y2="35"/>
+          <line x1="130" y1="85" x2="40" y2="140"/><line x1="130" y1="85" x2="220" y2="140"/>
+          <line class="flow" x1="130" y1="85" x2="40" y2="35"/><line class="flow" x1="130" y1="85" x2="220" y2="35"/>
+          <line class="flow" x1="130" y1="85" x2="40" y2="140"/><line class="flow" x1="130" y1="85" x2="220" y2="140"/>
+          <circle cx="40" cy="35" r="10"/><circle cx="220" cy="35" r="10"/>
+          <circle cx="40" cy="140" r="10"/><circle cx="220" cy="140" r="10"/>
+          <circle class="hub" cx="130" cy="85" r="16"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="card amber reveal">
+      <div>
+        <h3><a href="https://github.com/Frogboi3498/PortScanner">PortScanner</a></h3>
+        <p>A port scanner written in Swift.</p>
+        <div class="tags"><span class="lang swift">Swift</span></div>
+      </div>
+      <div class="visual v-scan" id="scan" aria-hidden="true"></div>
+    </article>
+
+  </div>
+</main>
+
+<footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
+
+<script>
+(function () {
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // glowing port strip
+  var ports = document.getElementById("ports");
+  for (var i = 0; i < 40; i++) { var p = document.createElement("div"); p.className = "port"; ports.appendChild(p); }
+  var cells = ports.children;
+  function flick() { cells[Math.floor(Math.random() * cells.length)].classList.toggle("on"); }
+  for (var k = 0; k < 8; k++) flick();
+  if (!still) setInterval(flick, 280);
+
+  // port scanner card: a sweep that leaves open ports behind
+  var scan = document.getElementById("scan"), sc = [];
+  for (var j = 0; j < 40; j++) { var s = document.createElement("span"); scan.appendChild(s); sc.push(s); }
+  var pos = 0;
+  if (!still) setInterval(function () {
+    sc.forEach(function (c) { c.classList.remove("sweep"); });
+    sc[pos].classList.add("sweep");
+    if (Math.random() < 0.18) sc[pos].classList.add("hit");
+    pos = (pos + 1) % sc.length;
+    if (pos === 0) sc.forEach(function (c) { c.classList.remove("hit"); });
+  }, 90);
+  else sc.forEach(function (c, n) { if (n % 7 === 2) c.classList.add("hit"); });
+
+  // typing terminals
+  document.querySelectorAll(".term").forEach(function (t, n) {
+    var lines = t.dataset.lines.split("|"), out = t.querySelector(".out"), li = 0, ci = 0, done = [];
+    function draw(cur) {
+      out.innerHTML = done.map(function (l) { return "$ " + l; }).join("<br>") + (done.length ? "<br>" : "") + "$ " + cur + '<span class="cur"></span>';
+    }
+    if (still) { done = lines; out.innerHTML = lines.map(function (l) { return "$ " + l; }).join("<br>"); return; }
+    function step() {
+      var line = lines[li];
+      if (ci <= line.length) { draw(line.slice(0, ci++)); setTimeout(step, 60 + Math.random() * 60); }
+      else {
+        done.push(line); li++; ci = 0;
+        if (li >= lines.length) { setTimeout(function () { done = []; li = 0; step(); }, 2600); }
+        else setTimeout(step, 500);
+      }
+    }
+    setTimeout(step, 400 + n * 500);
+  });
+
+  // cursor glow on cards
+  document.querySelectorAll(".card").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // scroll reveal
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) { io.observe(el); });
+  } else els.forEach(function (el) { el.classList.add("in"); });
+})();
+</script>
+</body>
+</html>
