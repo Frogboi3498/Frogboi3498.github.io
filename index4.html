@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<title>Dual-SSH – Download</title>
+<meta name="description" content="Dual-SSH: SSH terminals for up to 4 servers side by side in one window. An Electron and xterm.js app for macOS and Windows.">
+<style>:root{--accent:#5ee0ff}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;height:100%}
+.panes div{border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.panes i{height:5px;border-radius:3px;background:#2d3a68;animation:line 3s ease-in-out infinite}
+.panes i:nth-child(2){background:var(--accent);animation-delay:.5s}.panes i:nth-child(3){animation-delay:1s}
+.panes div:nth-child(even) i{animation-delay:1.2s}
+@keyframes line{0%,100%{width:25%}50%{width:90%}}</style></head>
+<body><div class="wrap">
+<a class="back" href="/">← All projects</a>
+<section class="hero"><div>
+<h1>Dual-SSH</h1>
+<p class="lede">SSH terminals for up to 4 servers side by side in one window.</p>
+<div class="btns">
+<a class="btn main" href="https://github.com/Frogboi3498/Dual-SSH/releases/latest">Download</a>
+<a class="btn alt" href="https://github.com/Frogboi3498/Dual-SSH">View source</a></div></div>
+<div class="visual" aria-hidden="true"><div class="panes">
+<div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div>
+<div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div></section>
+<section class="facts">
+<div class="fact"><b>Platforms</b>macOS and Windows</div>
+<div class="fact"><b>Built with</b>Electron and xterm.js</div>
+<div class="fact"><b>Latest version</b>See Releases</div></section>
+</div>
+<footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
+</body></html>

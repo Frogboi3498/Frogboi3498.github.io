@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<title>PortScanner – Download</title>
+<meta name="description" content="PortScanner: a port scanner written in Swift. Download the latest release.">
+<style>:root{--accent:#ffb454}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:16px;height:100%;align-content:center}
+.grid span{aspect-ratio:1;border-radius:3px;background:var(--line);transition:background .3s,box-shadow .3s}
+.grid .hit{background:var(--accent);box-shadow:0 0 10px rgba(255,180,84,.7)}.grid .sweep{background:#fff}</style></head>
+<body><div class="wrap">
+<a class="back" href="/">← All projects</a>
+<section class="hero"><div>
+<h1>PortScanner</h1>
+<!-- Edit this line to describe what it does -->
+<p class="lede">A port scanner written in Swift.</p>
+<div class="btns">
+<a class="btn main" href="https://github.com/Frogboi3498/PortScanner/releases/latest">Download</a>
+<a class="btn alt" href="https://github.com/Frogboi3498/PortScanner">View source</a></div></div>
+<div class="visual"><div class="grid" id="g" aria-hidden="true"></div></div></section>
+<section class="facts">
+<div class="fact"><b>Built with</b>Swift</div>
+<div class="fact"><b>Source</b>Open on GitHub</div>
+<div class="fact"><b>Latest version</b>See Releases</div></section>
+</div>
+<footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
+<script>
+var g=document.getElementById("g"),c=[],p=0,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+for(var i=0;i<60;i++){var s=document.createElement("span");g.appendChild(s);c.push(s)}
+if(still){c.forEach(function(x,n){if(n%7==2)x.className="hit"})}
+else setInterval(function(){c.forEach(function(x){x.classList.remove("sweep")});c[p].classList.add("sweep");
+if(Math.random()<.18)c[p].classList.add("hit");p=(p+1)%c.length;if(!p)c.forEach(function(x){x.classList.remove("hit")})},90);
+</script></body></html>
