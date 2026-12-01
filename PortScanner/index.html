@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <title>PortScanner – Download</title>
-<meta name="description" content="PortScanner: a port scanner written in Swift. Download the latest release.">
+<meta name="description" content="PortScanner: a Mac app that scans a server for open ports and previews the web page behind each one. Written in Swift.">
 <style>:root{--accent:#ffb454}
 .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:16px;height:100%;align-content:center}
 .grid span{aspect-ratio:1;border-radius:3px;background:var(--line);transition:background .3s,box-shadow .3s}
@@ -12,16 +12,21 @@
 <a class="back" href="/">← All projects</a>
 <section class="hero"><div>
 <h1>PortScanner</h1>
-<!-- Edit this line to describe what it does -->
-<p class="lede">A port scanner written in Swift.</p>
+<p class="lede">A Mac app that scans a server for open ports and shows you the web page behind each one.</p>
 <div class="btns">
 <a class="btn main" href="https://github.com/Frogboi3498/PortScanner/releases/latest">Download</a>
 <a class="btn alt" href="https://github.com/Frogboi3498/PortScanner">View source</a></div></div>
 <div class="visual"><div class="grid" id="g" aria-hidden="true"></div></div></section>
-<section class="facts">
-<div class="fact"><b>Built with</b>Swift</div>
-<div class="fact"><b>Source</b>Open on GitHub</div>
-<div class="fact"><b>Latest version</b>See Releases</div></section>
+<section class="sec"><h2>What it does</h2><ul class="feat"><li><b>Scan a whole port range</b>Enter a server, an SSH port and a range such as 1-10000, then choose a speed: Fast, Balanced or Thorough. A 10,000 port scan took about 8 seconds in the screenshots.</li><li><b>See what is behind each port</b>Open ports are listed with the service name, page title, HTTP status and server software, so you can tell AirPlay from a web app at a glance.</li><li><b>Preview pages inside the app</b>Choose a port with a globe icon to load its page right in the window. You can reload it, copy its address or open it in your browser.</li><li><b>Find what you need fast</b>Filter by port, title or service, show web pages only, and share the results.</li><li><b>Remembers your servers</b>Recent connections are one click away, and passwords can be saved in your Keychain if you choose.</li><li><b>Made for servers you own</b>The app asks you to enter a server you own. Only scan machines you have permission to test.</li></ul></section><section class="sec"><h2>Screenshots</h2><div class="shots">
+<figure class="wide"><button type="button" aria-label="View larger: Scan results, with a live preview of the selected port’s page"><img src="images/results.jpg" alt="PortScanner results listing seven open ports, with a web page preview of port 1696 on the right" loading="lazy"></button><figcaption>Scan results, with a live preview of the selected port’s page</figcaption></figure>
+<figure><button type="button" aria-label="View larger: Enter a server and pick a scan speed"><img src="images/scan.jpg" alt="PortScanner connection panel with server, ports, login and scan speed options" loading="lazy"></button><figcaption>Enter a server and pick a scan speed</figcaption></figure>
+<figure><button type="button" aria-label="View larger: Scanning, then loading pages for the open ports"><img src="images/progress.jpg" alt="PortScanner showing a completed scan and loading web pages on seven open ports" loading="lazy"></button><figcaption>Scanning, then loading pages for the open ports</figcaption></figure>
+</div></section><section class="sec"><h2>Opening the app on a Mac</h2><div class="note">
+<p>This app isn’t signed with an Apple Developer certificate yet, so macOS may block it the first time. Unzip the download, right-click the app, choose <b>Open</b>, then choose <b>Open</b> again.</p>
+<p>If macOS says the app is “damaged”, open Terminal, run this, then open the app again:</p>
+<pre><code>xattr -cr /path/to/PortScanner.app</code></pre>
+<p>Dragging the app into the Terminal window fills in the path for you.</p></div></section>
+<section class="facts"><div class="fact"><b>Platform</b>macOS</div><div class="fact"><b>Built with</b>Swift</div><div class="fact"><b>Latest version</b>See Releases</div></section>
 </div>
 <footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
 <script>
@@ -30,4 +35,5 @@ for(var i=0;i<60;i++){var s=document.createElement("span");g.appendChild(s);c.pu
 if(still){c.forEach(function(x,n){if(n%7==2)x.className="hit"})}
 else setInterval(function(){c.forEach(function(x){x.classList.remove("sweep")});c[p].classList.add("sweep");
 if(Math.random()<.18)c[p].classList.add("hit");p=(p+1)%c.length;if(!p)c.forEach(function(x){x.classList.remove("hit")})},90);
-</script></body></html>
+</script><script src="/gallery.js"></script>
+</body></html>

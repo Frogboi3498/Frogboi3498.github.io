@@ -31,6 +31,11 @@
 <figure><button type="button" aria-label="View larger: Add the Linux machines that will run your servers"><img src="images/nodes.jpg" alt="The Nodes screen with host, port, username and password for a Linux machine and a Test connection button" loading="lazy"></button><figcaption>Add the Linux machines that will run your servers</figcaption></figure>
 <figure><button type="button" aria-label="View larger: Your logins are encrypted on your device"><img src="images/account.jpg" alt="The Account screen explaining that node logins are encrypted with PBKDF2 and AES-256-GCM" loading="lazy"></button><figcaption>Your logins are encrypted on your device</figcaption></figure>
 </div></section>
+<section class="sec"><h2>Opening the app on a Mac</h2><div class="note">
+<p>This app isn’t signed with an Apple Developer certificate yet, so macOS may block it the first time. Unzip the download, right-click the app, choose <b>Open</b>, then choose <b>Open</b> again.</p>
+<p>If macOS says the app is “damaged”, open Terminal, run this, then open the app again:</p>
+<pre><code>xattr -cr /path/to/MCNetworkManager.app</code></pre>
+<p>Dragging the app into the Terminal window fills in the path for you.</p></div></section>
 <section class="facts"><div class="fact"><b>Platform</b>macOS</div><div class="fact"><b>Servers run on</b>Debian or Ubuntu</div><div class="fact"><b>License</b>MIT</div><div class="fact"><b>Latest version</b>See Releases</div></section>
 </div>
 <footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
