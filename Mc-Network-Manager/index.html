@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <title>Mc-Network-Manager – Download</title>
-<meta name="description" content="Mc-Network-Manager: a network manager app written in Swift. MIT licensed. Download the latest release.">
+<meta name="description" content="Mc-Network-Manager: a Mac app that sets up and manages a Minecraft Fabric server network (lobby, survival, creative) on your own Linux machines over SSH. MIT licensed.">
 <style>:root{--accent:#8f74ff}
 .visual svg{width:100%;height:100%}
 .visual line{stroke:#34437c;stroke-width:1.5}
@@ -16,8 +16,7 @@
 <a class="back" href="/">← All projects</a>
 <section class="hero"><div>
 <h1>Mc-Network-Manager</h1>
-<!-- Edit this line to describe what it does -->
-<p class="lede">A network manager app written in Swift.</p>
+<p class="lede">A Mac app that sets up and runs a Minecraft server network on your own Linux machines.</p>
 <div class="btns">
 <a class="btn main" href="https://github.com/Frogboi3498/Mc-Network-Manager/releases/latest">Download</a>
 <a class="btn alt" href="https://github.com/Frogboi3498/Mc-Network-Manager">View source</a></div></div>
@@ -26,10 +25,14 @@
 <line class="flow" x1="130" y1="85" x2="40" y2="35"/><line class="flow" x1="130" y1="85" x2="220" y2="35"/><line class="flow" x1="130" y1="85" x2="40" y2="140"/><line class="flow" x1="130" y1="85" x2="220" y2="140"/>
 <circle cx="40" cy="35" r="10"/><circle cx="220" cy="35" r="10"/><circle cx="40" cy="140" r="10"/><circle cx="220" cy="140" r="10"/>
 <circle class="hub" cx="130" cy="85" r="16"/></svg></div></section>
-<section class="facts">
-<div class="fact"><b>Built with</b>Swift</div>
-<div class="fact"><b>License</b>MIT</div>
-<div class="fact"><b>Latest version</b>See Releases</div></section>
+<section class="sec"><h2>What it does</h2><ul class="feat"><li><b>A whole network, planned in one place</b>Pick a lobby, survival and creative server behind one proxy. Players join once and choose a server from the lobby.</li><li><b>Installs over SSH</b>Point it at a Debian or Ubuntu machine with sudo and it does the install. Safe to re-run, and existing worlds are never replaced.</li><li><b>Friends join with Tailscale</b>No router changes. Friends install Tailscale, accept an invite, and connect.</li><li><b>Optional mods, your choice</b>Add mods by Modrinth name, such as Inv View and BlueMap. Nothing optional installs without your agreement.</li><li><b>Daily world copy</b>Copies the Survival world into Creative once a day, one way only.</li><li><b>Tools built in</b>A file browser for your nodes and up to four SSH terminals side by side.</li><li><b>Private sync</b>Node logins and the network plan are encrypted on your Mac before upload, so the sync server cannot read them.</li></ul></section><section class="sec"><h2>Screenshots</h2><div class="shots">
+<figure class="wide"><button type="button" aria-label="View larger: Plan your network: servers, ports, memory and mods"><img src="images/network.jpg" alt="The Network screen with proxy node, lobby, survival and creative server settings, Tailscale access and world copy options" loading="lazy"></button><figcaption>Plan your network: servers, ports, memory and mods</figcaption></figure>
+<figure><button type="button" aria-label="View larger: Review what will be installed before anything runs"><img src="images/install.jpg" alt="The Install screen listing required and optional mods and the install button" loading="lazy"></button><figcaption>Review what will be installed before anything runs</figcaption></figure>
+<figure><button type="button" aria-label="View larger: Add the Linux machines that will run your servers"><img src="images/nodes.jpg" alt="The Nodes screen with host, port, username and password for a Linux machine and a Test connection button" loading="lazy"></button><figcaption>Add the Linux machines that will run your servers</figcaption></figure>
+<figure><button type="button" aria-label="View larger: Your logins are encrypted on your device"><img src="images/account.jpg" alt="The Account screen explaining that node logins are encrypted with PBKDF2 and AES-256-GCM" loading="lazy"></button><figcaption>Your logins are encrypted on your device</figcaption></figure>
+</div></section>
+<section class="facts"><div class="fact"><b>Platform</b>macOS</div><div class="fact"><b>Servers run on</b>Debian or Ubuntu</div><div class="fact"><b>License</b>MIT</div><div class="fact"><b>Latest version</b>See Releases</div></section>
 </div>
 <footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
+<script src="/gallery.js"></script>
 </body></html>
